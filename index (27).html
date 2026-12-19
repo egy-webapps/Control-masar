@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Masar Control | مسار كنترول</title>
+<meta name="theme-color" content="#0b0b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="./logo.png">
+<link rel="manifest" id="mf">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--card:#141418;--line:#2a2a30;--gold:#d4af37;--gold2:#f3d27a;--tx:#ececec;--mut:#9a9aa3;--ok:#3ecf8e;--bad:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;font-size:15px}
+body{padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.95);border-bottom:1px solid var(--gold);display:flex;align-items:center;gap:10px;padding:8px 12px}
+header img{width:42px;height:42px;object-fit:contain}
+.lt{display:none;width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;place-items:center;color:var(--gold);font-weight:800;font-size:22px}
+header h1{font-size:17px;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+header small{color:var(--mut);font-size:11px;display:block}
+.sp{flex:1}
+.rb{background:#1d1d22;border:1px solid var(--gold);color:var(--gold2);border-radius:20px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+main{padding:12px;max-width:1000px;margin:auto}
+h2{color:var(--gold2);font-size:17px;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+h2 .sp+button{margin-inline-start:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.k{border-top:3px solid var(--gold)}.k b{display:block;font-size:19px;color:var(--gold2)}.k span{color:var(--mut);font-size:12px}
+.bad{color:var(--bad)!important}.ok{color:var(--ok)!important}
+.al{border-inline-start:4px solid var(--bad);background:#1a1214;padding:8px 10px;border-radius:8px;margin-bottom:6px;font-size:13px}
+.bar{height:10px;background:#222;border-radius:6px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.btn,.s{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.s{padding:4px 9px;font-size:12px;border-radius:8px;margin:1px}
+.g{background:#26262c;color:var(--tx)}.r{background:#3a1b1b;color:#ff9b9b}.w{background:#1f6b3a;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#1b1b20;color:var(--gold2);text-align:right;padding:7px;white-space:nowrap}
+td{padding:7px;border-top:1px solid var(--line);vertical-align:top}
+nav{position:fixed;bottom:0;inset-inline:0;background:#0e0e11;border-top:1px solid var(--gold);display:flex;overflow-x:auto;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav button{flex:1;min-width:64px;background:none;border:0;color:var(--mut);padding:8px 4px;font:inherit;font-size:11px;cursor:pointer}
+nav button b{display:block;font-size:19px;font-weight:400}nav button.on{color:var(--gold2)}
+#m{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px}
+#m.on{display:flex}.box{background:var(--card);border:1px solid var(--gold);border-radius:14px;padding:14px;width:100%;max-width:520px}
+.box h3{color:var(--gold2);margin-bottom:8px}
+label{display:block;font-size:13px;color:var(--mut);margin-top:8px}
+input,select,textarea{width:100%;background:#0e0e11;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;margin-top:3px}
+textarea{min-height:70px}
+pre{white-space:pre-wrap;background:#0e0e11;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;max-height:260px;overflow:auto}
+.ph img{width:90px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;background:#26262c;font-size:11px}
+#t{position:fixed;bottom:84px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--gold);color:#111;padding:8px 16px;border-radius:20px;display:none;z-index:60;font-weight:700}
+.ptn{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ptn div{flex:1;min-width:200px}
+.muted{color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <img src="./logo.png" alt="مسار" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><b class="lt">م</b>
+ <div><h1>Masar Control · مسار كنترول</h1><small>مسار للتشطيبات والديكور — حوّل أفكارك إلى واقع أجمل</small></div>
+ <span class="sp"></span><button class="rb" id="rb" onclick="A.login()">🔒</button>
+</header>
+<main id="v"></main>
+<nav id="nav"></nav>
+<div id="m"></div><div id="t"></div>
+
+<script>
+/* ===== أدوات عامة ===== */
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9),today=()=>new Date().toISOString().slice(0,10);
+const n=x=>Number(x)||0,money=x=>n(x).toLocaleString('en-US')+' ج.م';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(a,f)=>a.reduce((s,x)=>s+n(f(x)),0);
+const KEY='masar_data_v1',SK='masar_settings_v1';
+const empty=()=>({updated:0,projects:[],boq:[],changes:[],payments:[],treasury:[],workers:[],wtx:[],contractors:[],materials:[],leads:[],audit:[]});
+let D=empty(),S={},R='client',V='dash',cur=null,srcInfo='—';
+const A={};
+const PARTNERS=[['م. حسيني رؤوف','رئيس مجلس الإدارة والشريك المؤسس','01003948291','https://wa.me/201003948291'],['د. مصطفى منصور','رئيس مجلس الإدارة والشريك المؤسس','01114343405','https://wa.me/201114343405'],['م. عمر نادي','رئيس مجلس الإدارة والشريك المؤسس','01210455283','https://wa.me/201210455283']];
+const TT={income:'دخل',expense:'مصروف',custody:'عهدة مُسلَّمة',settle:'تسوية عهدة',return:'مرتجع',waste:'هالك',partner:'مسحوبات شريك'};
+const WK={att:'حضور',meter:'متر منفذ',lump:'مقطوعية',advance:'سلفة/مقدم',deduct:'خصم',pay:'قبض'};
+const EARN=['att','meter','lump'];
+const MODE={day:'يومية',meter:'بالمتر',lump:'مقطوعية'};
+const MST={pending:'قيد المراجعة',approved:'تمت الموافقة',rejected:'مرفوض'};
+const toast=t=>{const e=$('#t');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)};
+const wa=(ph,t)=>window.open('https://wa.me/'+(ph?String(ph).replace(/\D/g,'').replace(/^0/,'2'):'')+'?text='+encodeURIComponent(t),'_blank');
+const pj=id=>D.projects.find(p=>p.id==id),pn=id=>(pj(id)||{}).name||'—';
+const sha=async s=>{try{return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'masar'+s)h=((h<<5)+h+c.charCodeAt(0))|0;return 'f'+h}};
+const ss=()=>localStorage.setItem(SK,JSON.stringify(S));
+const img=f=>new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.6))};i.onerror=()=>r('');i.src=u});
+
+/* ===== حفظ وسجل التعديلات ===== */
+function save(act){
+ if(act)D.audit=[{t:new Date().toLocaleString('ar-EG'),u:{admin:'إدارة',eng:'مهندس',client:'عميل'}[R],a:act}].concat(D.audit).slice(0,300);
+ D.updated=Date.now();
+ try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('⚠️ مساحة التخزين ممتلئة — حمّل JSON وقلّل الصور')}
+ render();
+}
+
+/* ===== حسابات ===== */
+const EXP=a=>sum(a.filter(t=>['expense','settle','waste'].includes(t.type)),t=>t.amount)-sum(a.filter(t=>t.type=='return'),t=>t.amount);
+const INC=a=>sum(a.filter(t=>t.type=='income'),t=>t.amount);
+const wearn=w=>sum(D.wtx.filter(x=>x.workerId==w.id&&EARN.includes(x.kind)),x=>x.amt);
+const wbal=w=>wearn(w)-sum(D.wtx.filter(x=>x.workerId==w.id&&!EARN.includes(x.kind)),x=>x.amt);
+const ptotal=p=>n(p.contract)+sum(D.changes.filter(c=>c.projectId==p.id),c=>c.amount);
+const pcol=p=>INC(D.treasury.filter(t=>t.projectId==p.id)),pexp=p=>EXP(D.treasury.filter(t=>t.projectId==p.id));
+function kp(){
+ const c=sum(D.projects,ptotal),col=INC(D.treasury),ex=EXP(D.treasury);
+ const wd=sum(D.workers,w=>Math.max(0,wbal(w))),cd=sum(D.contractors,x=>Math.max(0,n(x.contract)-n(x.paid)));
+ const draws=sum(D.treasury.filter(t=>t.type=='partner'),t=>t.amount);
+ const cust=sum(D.treasury.filter(t=>t.type=='custody'),t=>t.amount)-sum(D.treasury.filter(t=>t.type=='settle'),t=>t.amount);
+ const cash=col-ex-sum(D.treasury.filter(t=>t.type=='custody'),t=>t.amount)-draws;
+ return{c,col,ex,wd,cd,draws,cust,cash,pr:c-ex-wd-cd};
+}
+function alerts(){
+ const a=[];
+ D.projects.forEach(p=>{if(n(p.budget)&&pexp(p)>n(p.budget))a.push(`🚨 مشروع «${esc(p.name)}» تجاوز الميزانية بمقدار ${money(pexp(p)-n(p.budget))}`)});
+ D.payments.filter(x=>!x.paid&&x.due&&x.due<today()).forEach(x=>a.push(`⏰ دفعة متأخرة: ${esc(x.desc)} (${esc(pn(x.projectId))}) ${money(x.amount)}`));
+ const pm=D.materials.filter(m=>m.status=='pending').length;if(pm)a.push(`📦 ${pm} خامة تنتظر موافقة العميل`);
+ const k=kp();if(k.cust>0)a.push(`💼 عهدة غير مسوّاة: ${money(k.cust)}`);
+ D.workers.forEach(w=>{if(wbal(w)>5000)a.push(`👷 مستحق كبير للعامل ${esc(w.name)}: ${money(wbal(w))}`)});
+ return a;
+}
+
+/* ===== النماذج ===== */
+A.no=()=>$('#m').classList.remove('on');
+function form(title,fields,vals,cb){
+ vals=vals||{};
+ $('#m').innerHTML=`<div class="box"><h3>${title}</h3><div id="ff">${fields.map(f=>`<label>${f.l}${f.t=='select'?`<select name="${f.k}">${f.o.map(o=>`<option value="${esc(o[0])}" ${vals[f.k]==o[0]?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`:f.t=='textarea'?`<textarea name="${f.k}">${esc(vals[f.k])}</textarea>`:f.t=='file'?`<input type="file" name="${f.k}" accept="image/*">`:`<input name="${f.k}" type="${f.t||'text'}" value="${esc(vals[f.k]??'')}">`}</label>`).join('')}</div><div class="row"><button class="btn" onclick="A.ok()">حفظ</button><button class="btn g" onclick="A.no()">إلغاء</button></div></div>`;
+ $('#m').classList.add('on');
+ A.ok=async()=>{const o={};for(const f of fields){const e=document.querySelector(`#ff [name="${f.k}"]`);o[f.k]=f.t=='file'?(e.files[0]?await img(e.files[0]):''):f.t=='number'?n(e.value):e.value}A.no();cb(o)};
+}
+const po=none=>(none?[['','—']]:[]).concat(D.projects.map(p=>[p.id,p.name]));
+const FD=c=>({
+ projects:[{k:'name',l:'اسم المشروع / الوحدة'},{k:'client',l:'العميل'},{k:'phone',l:'هاتف العميل'},{k:'unit',l:'الموقع'},{k:'contract',l:'قيمة التعاقد',t:'number'},{k:'budget',l:'الميزانية التقديرية للتكلفة',t:'number'},{k:'progress',l:'نسبة الإنجاز %',t:'number'},{k:'start',l:'تاريخ البدء',t:'date'},{k:'notes',l:'ملاحظات',t:'textarea'}],
+ boq:[{k:'projectId',l:'المشروع',t:'select',o:po()},{k:'item',l:'البند'},{k:'unit',l:'الوحدة (م2 / م.ط / عدد)'},{k:'qty',l:'الكمية',t:'number'},{k:'price',l:'سعر الوحدة',t:'number'}],
+ changes:[{k:'projectId',l:'المشروع',t:'select',o:po()},{k:'desc',l:'وصف أمر التغيير'},{k:'amount',l:'القيمة (+ زيادة / - خصم)',t:'number'},{k:'date',l:'التاريخ',t:'date'}],
+ payments:[{k:'projectId',l:'المشروع',t:'select',o:po()},{k:'desc',l:'اسم الدفعة'},{k:'amount',l:'المبلغ',t:'number'},{k:'due',l:'تاريخ الاستحقاق',t:'date'}],
+ treasury:[{k:'type',l:'النوع',t:'select',o:Object.entries(TT).filter(([k])=>R=='admin'||!['income','partner'].includes(k))},{k:'projectId',l:'المشروع',t:'select',o:po(1)},{k:'amount',l:'المبلغ',t:'number'},{k:'est',l:'المقدر (اختياري للمقارنة)',t:'number'},{k:'partner',l:'الشريك (لو مسحوبات)',t:'select',o:[['','—']].concat(PARTNERS.map(p=>[p[0],p[0]]))},{k:'desc',l:'البيان'},{k:'date',l:'التاريخ',t:'date'}],
+ workers:[{k:'name',l:'الاسم'},{k:'phone',l:'الهاتف'},{k:'trade',l:'الصنعة'},{k:'mode',l:'نظام الحساب',t:'select',o:Object.entries(MODE)},{k:'rate',l:'السعر (يومية / سعر المتر)',t:'number'}],
+ contractors:[{k:'name',l:'اسم المقاول'},{k:'phone',l:'الهاتف'},{k:'trade',l:'التخصص'},{k:'projectId',l:'المشروع',t:'select',o:po(1)},{k:'contract',l:'قيمة التعاقد',t:'number'}],
+ materials:[{k:'projectId',l:'المشروع',t:'select',o:po()},{k:'item',l:'الخامة / الماركة'},{k:'qty',l:'الكمية'},{k:'cost',l:'التكلفة',t:'number'},{k:'status',l:'الحالة',t:'select',o:Object.entries(MST)}],
+ leads:[{k:'name',l:'الاسم'},{k:'phone',l:'الهاتف'},{k:'source',l:'المصدر'},{k:'status',l:'الحالة',t:'select',o:[['جديد','جديد'],['تم التواصل','تم التواصل'],['معاينة','معاينة'],['عرض سعر','عرض سعر'],['تعاقد','تعاقد'],['خسارة','خسارة']]},{k:'notes',l:'ملاحظات',t:'textarea'}]
+}[c]);
+const SF={logs:[{k:'date',l:'التاريخ',t:'date'},{k:'text',l:'ما تم اليوم',t:'textarea'},{k:'img',l:'صورة',t:'file'}],list:[{k:'t',l:'بند الاستلام'}],docs:[{k:'name',l:'اسم العقد/المستند'},{k:'url',l:'رابط (اختياري)'},{k:'img',l:'صورة العقد (اختياري)',t:'file'}]};
+A.add=(c,def)=>form('إضافة',FD(c),Object.assign({date:today(),due:today(),status:c=='materials'?'pending':'جديد',progress:0},def||{}),o=>{o.id=uid();D[c].push(o);save('إضافة '+c)});
+A.edit=(c,id)=>form('تعديل',FD(c),D[c].find(x=>x.id==id),o=>{Object.assign(D[c].find(x=>x.id==id),o);save('تعديل '+c)});
+A.del=(c,id)=>{if(!confirm('تأكيد الحذف؟'))return;D[c]=D[c].filter(x=>x.id!=id);if(c=='workers')D.wtx=D.wtx.filter(x=>x.workerId!=id);if(c=='projects'&&cur==id)cur=null;save('حذف من '+c)};
+
+/* ===== العرض ===== */
+const NAV={admin:[['dash','🏠','القيادة'],['projects','🏗️','المشاريع'],['fin','🧮','المقايسات'],['tre','💰','الخزينة'],['wrk','👷','العمال'],['con','🤝','المقاولين'],['sync','🔄','مزامنة']],eng:[['projects','🏗️','المشاريع'],['tre','💰','العهدة'],['wrk','👷','الحضور']],client:[['dash','🏠','الرئيسية'],['projects','🏗️','مشاريعي'],['fin','🧾','الدفعات والخامات']]};
+const tbl=(h,r)=>`<div class="tw"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.length?r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}" class="muted">لا توجد بيانات</td></tr>`}</table></div>`;
+const kc=(l,v,cls)=>`<div class="card k"><span>${l}</span><b class="${cls||''}">${v}</b></div>`;
+const bar=p=>`<div class="bar"><i style="width:${Math.min(100,n(p))}%"></i></div>`;
+const btn=(t,f,c)=>`<button class="s ${c||''}" onclick="${f}">${t}</button>`;
+const isA=()=>R=='admin',canE=()=>R!='client';
+
+function render(){
+ if(!NAV[R].some(x=>x[0]==V))V=NAV[R][0][0];
+ $('#rb').textContent={admin:'🔓 إدارة',eng:'🦺 مهندس',client:'👤 عميل'}[R];
+ $('#nav').innerHTML=NAV[R].map(x=>`<button class="${V==x[0]?'on':''}" onclick="A.go('${x[0]}')"><b>${x[1]}</b>${x[2]}</button>`).join('');
+ $('#v').innerHTML=VIEWS[V]();
+}
+A.go=v=>{V=v;if(v!='projects')cur=null;render();scrollTo(0,0)};
+
+const board=()=>`<h2>مجلس الإدارة والشركاء المؤسسون</h2>${PARTNERS.map(p=>`<div class="card ptn"><div><b>${p[0]}</b><br><span class="muted">${p[1]}</span></div><a class="s btn" href="tel:${p[2]}" style="text-decoration:none">📞 ${p[2]}</a><a class="s btn w" href="${p[3]}" target="_blank" style="text-decoration:none;color:#fff">واتساب</a></div>`).join('')}`;
+
+const VIEWS={
+dash(){
+ if(R=='client')return `<h2>مشاريعك</h2>${D.projects.map(p=>`<div class="card"><b>${esc(p.name)}</b> <span class="muted">${esc(p.unit||'')}</span>${bar(p.progress)}<div class="muted">الإنجاز ${n(p.progress)}% · التعاقد ${money(ptotal(p))} · المدفوع ${money(pcol(p))} · المتبقي ${money(ptotal(p)-pcol(p))}</div>${btn('فتح الملف','A.open(\''+p.id+'\')')}</div>`).join('')||'<div class="card muted">لا توجد مشاريع بعد</div>'}${board()}`;
+ const k=kp(),al=alerts();
+ return `<div class="grid">${kc('إجمالي التعاقدات',money(k.c))}${kc('المحصّل',money(k.col),'ok')}${kc('المصروفات',money(k.ex),'bad')}${kc('مستحقات العمال',money(k.wd))}${kc('مستحقات المقاولين',money(k.cd))}${kc('صافي الربح التقديري',money(k.pr),k.pr<0?'bad':'ok')}${kc('رصيد الخزينة',money(k.cash))}${kc('مسحوبات الشركاء',money(k.draws))}</div>
+ <h2>🔔 التنبيهات</h2>${al.map(x=>`<div class="al">${x}</div>`).join('')||'<div class="card muted">لا توجد تنبيهات 👌</div>'}
+ <h2>تقدّم المشاريع</h2>${D.projects.map(p=>`<div class="card" onclick="A.open('${p.id}')"><b>${esc(p.name)}</b> <span class="tag">${n(p.progress)}%</span>${bar(p.progress)}</div>`).join('')||'<div class="card muted">أضف مشروعاً أو حمّل بيانات تجريبية من شاشة «مزامنة»</div>'}${board()}`;
+},
+projects(){
+ if(cur&&pj(cur))return detail(pj(cur));
+ return `<h2>المشاريع والمواقع ${canE()?btn('+ مشروع','A.add(\'projects\')'):''}</h2>${D.projects.map(p=>`<div class="card"><b>${esc(p.name)}</b> <span class="muted">${esc(p.client||'')} · ${esc(p.unit||'')}</span>${bar(p.progress)}<div class="muted">${n(p.progress)}% ${isA()?'· التعاقد '+money(ptotal(p)):''}</div><div class="row">${btn('فتح','A.open(\''+p.id+'\')')}${isA()?btn('تعديل','A.edit(\'projects\',\''+p.id+'\')','g')+btn('حذف','A.del(\'projects\',\''+p.id+'\')','r'):''}</div></div>`).join('')||'<div class="card muted">لا توجد مشاريع</div>'}`;
+},
+fin(){
+ const ad=isA(),pays=D.payments;
+ const pr=tbl(['المشروع','الدفعة','المبلغ','الاستحقاق','الحالة',''],pays.map(x=>[esc(pn(x.projectId)),esc(x.desc),money(x.amount),x.due||'—',x.paid?'<span class="ok">✔ محصّلة</span>':(x.due&&x.due<today()?'<span class="bad">متأخرة</span>':'مستحقة'),ad?(x.paid?'':btn('تحصيل','A.collect(\''+x.id+'\')')+btn('مطالبة واتساب','A.claim(\''+x.id+'\')','w'))+btn('✎','A.edit(\'payments\',\''+x.id+'\')','g')+btn('🗑','A.del(\'payments\',\''+x.id+'\')','r'):'']));
+ const mt=tbl(['المشروع','الخامة','الكمية','التكلفة','الحالة',''],D.materials.map(m=>[esc(pn(m.projectId)),esc(m.item),esc(m.qty),money(m.cost),MST[m.status],m.status=='pending'?btn('موافقة','A.mst(\''+m.id+'\',\'approved\')','w')+btn('رفض','A.mst(\''+m.id+'\',\'rejected\')','r'):'']));
+ if(R=='client')return `<h2>الدفعات</h2>${pr}<h2>موافقات الخامات</h2>${mt}<p class="muted" style="margin-top:8px">بعد الموافقة أبلغ المكتب على واتساب ليتم تحديث البيانات.</p>`;
+ const bq=D.projects.map(p=>{const r=D.boq.filter(b=>b.projectId==p.id);const tot=sum(r,b=>n(b.qty)*n(b.price));return `<div class="card"><b>${esc(p.name)}</b>${tbl(['البند','الوحدة','الكمية','السعر','الإجمالي',''],r.map(b=>[esc(b.item),esc(b.unit||''),b.qty,money(b.price),money(n(b.qty)*n(b.price)),btn('✎','A.edit(\'boq\',\''+b.id+'\')','g')+btn('🗑','A.del(\'boq\',\''+b.id+'\')','r')]))}<div class="row"><b>إجمالي المقايسة: ${money(tot)}</b>${btn('+ بند','A.add(\'boq\',{projectId:\''+p.id+'\'})')}</div></div>`}).join('');
+ return `<h2>المقايسات</h2>${bq||'<div class="card muted">أضف مشروعاً أولاً</div>'}
+ <h2>أوامر التغيير ${btn('+ أمر','A.add(\'changes\')')}</h2>${tbl(['المشروع','الوصف','القيمة','التاريخ',''],D.changes.map(c=>[esc(pn(c.projectId)),esc(c.desc),`<span class="${n(c.amount)<0?'bad':'ok'}">${money(c.amount)}</span>`,c.date||'',btn('✎','A.edit(\'changes\',\''+c.id+'\')','g')+btn('🗑','A.del(\'changes\',\''+c.id+'\')','r')]))}
+ <h2>الدفعات ${btn('+ دفعة','A.add(\'payments\')')}</h2>${pr}`;
+},
+tre(){
+ const ad=isA(),k=kp();
+ const rows=D.treasury.filter(t=>ad||!['income','partner'].includes(t.type)).slice().sort((a,b)=>(b.date||'')>(a.date||'')?1:-1);
+ const pd=PARTNERS.map(p=>[p[0],money(sum(D.treasury.filter(t=>t.type=='partner'&&t.partner==p[0]),t=>t.amount))]);
+ const cmp=D.projects.map(p=>[esc(p.name),money(p.budget),money(pexp(p)),`<span class="${n(p.budget)&&pexp(p)>n(p.budget)?'bad':'ok'}">${money(n(p.budget)-pexp(p))}</span>`]);
+ const ew=D.treasury.filter(t=>n(t.est)>0);
+ return `<div class="grid">${ad?kc('رصيد الخزينة',money(k.cash)):''}${kc('عهدة غير مسوّاة',money(k.cust),k.cust>0?'bad':'')}${ad?kc('المحصّل',money(k.col),'ok'):''}${kc('المصروفات',money(k.ex),'bad')}</div>
+ <h2>الحركات ${btn('+ حركة','A.add(\'treasury\')')}</h2>${tbl(['التاريخ','النوع','المشروع','المبلغ','المقدر','البيان',''],rows.map(t=>[t.date||'',TT[t.type]+(t.partner?' – '+esc(t.partner):''),esc(pn(t.projectId)),money(t.amount),n(t.est)?money(t.est):'—',esc(t.desc||''),ad&&!t.ref?btn('✎','A.edit(\'treasury\',\''+t.id+'\')','g')+btn('🗑','A.del(\'treasury\',\''+t.id+'\')','r'):(ad?'<span class="muted">تلقائي</span>':'')]))}
+ ${ad?`<h2>المقدر × الفعلي (الميزانية)</h2>${tbl(['المشروع','الميزانية','الفعلي','الفرق'],cmp)}<p class="muted" style="margin-top:6px">بنود لها تقدير: المقدر ${money(sum(ew,t=>t.est))} ← الفعلي ${money(sum(ew,t=>t.amount))}</p>
+ <h2>مسحوبات الشركاء</h2>${tbl(['الشريك','الإجمالي'],pd)}
+ <h2>سجل التعديلات (Audit Log)</h2>${tbl(['الوقت','المستخدم','العملية'],D.audit.slice(0,60).map(a=>[a.t,a.u,esc(a.a)]))}`:''}`;
+},
+wrk(){
+ const ad=isA(),dw=D.workers.filter(w=>w.mode=='day');
+ const q=`<div class="card"><b>⚡ تسجيل حضور اليوم (${today()})</b><div class="row">${dw.map(w=>{const on=D.wtx.some(x=>x.workerId==w.id&&x.kind=='att'&&x.date==today());return `<button class="s ${on?'w':'g'}" style="padding:8px 12px;font-size:13px" onclick="A.att('${w.id}')">${on?'✔ ':''}${esc(w.name)}</button>`}).join('')||'<span class="muted">أضف عمال بنظام اليومية</span>'}</div></div>`;
+ return `<h2>العمال والصنايعية ${ad?btn('+ عامل','A.add(\'workers\')'):''}</h2>${q}${ad?D.workers.map(w=>`<div class="card"><b>${esc(w.name)}</b> <span class="tag">${esc(w.trade||'')}</span> <span class="tag">${MODE[w.mode]} ${money(w.rate)}</span><div>المستحق الحالي: <b class="${wbal(w)>0?'bad':'ok'}">${money(wbal(w))}</b></div><div class="row">${btn('+ حركة','A.wtx(\''+w.id+'\')')}${btn('كشف حساب','A.stmt(\''+w.id+'\')','g')}${btn('✎','A.edit(\'workers\',\''+w.id+'\')','g')}${btn('🗑','A.del(\'workers\',\''+w.id+'\')','r')}</div></div>`).join(''):D.workers.map(w=>`<div class="card">${esc(w.name)} <span class="tag">${esc(w.trade||'')}</span></div>`).join('')}`;
+},
+con(){
+ return `<h2>المقاولون ${btn('+ مقاول','A.add(\'contractors\')')}</h2>${tbl(['المقاول','المشروع','التعاقد','المدفوع','المتبقي',''],D.contractors.map(c=>[esc(c.name)+'<br><span class="muted">'+esc(c.trade||'')+'</span>',esc(pn(c.projectId)),money(c.contract),money(c.paid),`<b class="bad">${money(n(c.contract)-n(c.paid))}</b>`,btn('دفع','A.cpay(\''+c.id+'\')')+btn('✎','A.edit(\'contractors\',\''+c.id+'\')','g')+btn('🗑','A.del(\'contractors\',\''+c.id+'\')','r')]))}
+ <h2>موافقات الخامات ${btn('+ خامة','A.add(\'materials\')')}</h2>${tbl(['المشروع','الخامة','الكمية','التكلفة','الحالة',''],D.materials.map(m=>[esc(pn(m.projectId)),esc(m.item),esc(m.qty),money(m.cost),MST[m.status],btn('✎','A.edit(\'materials\',\''+m.id+'\')','g')+btn('🗑','A.del(\'materials\',\''+m.id+'\')','r')]))}
+ <h2>العملاء المحتملون ${btn('+ عميل','A.add(\'leads\')')}</h2>${tbl(['الاسم','الهاتف','الحالة','ملاحظات',''],D.leads.map(l=>[esc(l.name),esc(l.phone||''),esc(l.status),esc(l.notes||''),btn('واتساب','A.lead(\''+l.id+'\')','w')+btn('✎','A.edit(\'leads\',\''+l.id+'\')','g')+btn('🗑','A.del(\'leads\',\''+l.id+'\')','r')]))}`;
+},
+sync(){
+ const g=S.gh||{};
+ return `<h2>🔄 مزامنة GitHub</h2><div class="card"><div class="muted">مصدر البيانات الحالي: ${srcInfo} · آخر تعديل: ${D.updated?new Date(D.updated).toLocaleString('ar-EG'):'—'}</div>
+ <div class="row"><button class="btn" onclick="A.dl()">⬇️ تحميل JSON محدث</button><button class="btn g" onclick="$('#imp').click()">⬆️ استيراد JSON</button><button class="btn w" onclick="A.rep()">📋 نسخ تقرير واتساب</button></div><input type="file" id="imp" accept=".json" hidden onchange="A.imp(this)">
+ <p class="muted" style="margin-top:8px">الطريقة اليدوية: حمّل الملف ← ارفعه على GitHub داخل <code>data/masar-data.json</code> (حقل <code>updated</code> لازم يكون أكبر رقم عشان يُعتمد).</p></div>
+ <div class="card"><b>رفع مباشر إلى GitHub (اختياري)</b>
+ <label>owner<input id="go" value="${esc(g.owner||'')}"></label><label>repo<input id="gr" value="${esc(g.repo||'')}"></label><label>branch<input id="gb" value="${esc(g.branch||'main')}"></label><label>path<input id="gp" value="${esc(g.path||'data/masar-data.json')}"></label>
+ <label>Token (Fine-grained: Contents Read/Write لهذا المستودع فقط)<input id="gt" type="password" autocomplete="off"></label>
+ <p class="bad" style="font-size:12px;margin-top:6px">⚠️ التوكن لا يُحفظ أبداً ويُمسح بعد كل رفع. لا تستخدمه على جهاز مشترك.</p><div class="row"><button class="btn" onclick="A.push()">رفع التحديث</button></div></div>
+ <div class="card"><b>أدوات</b><div class="row"><button class="btn g" onclick="A.demo()">تحميل بيانات تجريبية</button><button class="btn g" onclick="A.pins()">تغيير أكواد الدخول</button><button class="btn r" onclick="A.reset()">مسح بيانات الجهاز</button></div></div>`;
+}};
+
+/* ===== تفاصيل المشروع ===== */
+A.open=id=>{cur=id;V='projects';render();scrollTo(0,0)};
+function detail(p){
+ const e=canE(),ad=isA(),pay=D.payments.filter(x=>x.projectId==p.id),mt=D.materials.filter(x=>x.projectId==p.id);
+ return `<div class="row"><button class="s g" onclick="cur=null;render()">← رجوع</button></div><h2>${esc(p.name)}</h2>
+ <div class="card"><div class="muted">${esc(p.client||'')} · ${esc(p.unit||'')} · بدء ${p.start||'—'}</div>${bar(p.progress)}<b>الإنجاز ${n(p.progress)}%</b>${e?`<input type="range" min="0" max="100" value="${n(p.progress)}" onchange="A.prog('${p.id}',this.value)">`:''}${ad?`<div class="muted">التعاقد ${money(ptotal(p))} · المحصّل ${money(pcol(p))} · المصروف ${money(pexp(p))}</div>`:`<div class="muted">التعاقد ${money(ptotal(p))} · المدفوع ${money(pcol(p))}</div>`}<div>${esc(p.notes||'')}</div>
+ <div class="row"><button class="s w" onclick="A.share('${p.id}')">إرسال نسبة الإنجاز واتساب</button></div></div>
+ <h2>السجل اليومي ${e?btn('+ تسجيل','A.sub(\''+p.id+'\',\'logs\')'):''}</h2>${(p.logs||[]).map(l=>`<div class="card ph"><b>${l.date||''}</b> ${e?btn('🗑','A.subdel(\''+p.id+'\',\'logs\',\''+l.id+'\')','r'):''}<div>${esc(l.text)}</div>${l.img?`<img src="${l.img}" onclick="A.zoom(this.src)">`:''}</div>`).join('')||'<div class="card muted">لا يوجد سجل</div>'}
+ <h2>قائمة استلام البنود ${e?btn('+ بند','A.sub(\''+p.id+'\',\'list\')'):''}</h2><div class="card">${(p.list||[]).map(x=>`<div><label style="display:flex;gap:8px;align-items:center;color:var(--tx)"><input type="checkbox" style="width:auto" ${x.done?'checked':''} ${e?'':'disabled'} onchange="A.tog('${p.id}','${x.id}')">${esc(x.t)}</label></div>`).join('')||'<span class="muted">لا توجد بنود</span>'}</div>
+ <h2>أرشيف العقود ${ad?btn('+ مستند','A.sub(\''+p.id+'\',\'docs\')'):''}</h2>${(p.docs||[]).map(d=>`<div class="card ph">${esc(d.name)} ${d.url?`<a style="color:var(--gold2)" href="${esc(d.url)}" target="_blank">فتح الرابط</a>`:''} ${ad?btn('🗑','A.subdel(\''+p.id+'\',\'docs\',\''+d.id+'\')','r'):''}${d.img?`<br><img src="${d.img}" onclick="A.zoom(this.src)">`:''}</div>`).join('')||'<div class="card muted">لا توجد مستندات</div>'}
+ <h2>الدفعات</h2>${tbl(['الدفعة','المبلغ','الحالة'],pay.map(x=>[esc(x.desc),money(x.amount),x.paid?'✔ محصّلة':'مستحقة']))}
+ <h2>الخامات</h2>${tbl(['الخامة','الحالة'],mt.map(m=>[esc(m.item),MST[m.status]]))}`;
+}
+A.prog=(id,v)=>{pj(id).progress=n(v);save('تحديث إنجاز '+pn(id)+' إلى '+v+'%')};
+A.sub=(id,k)=>form('إضافة',SF[k],{date:today()},o=>{o.id=uid();const p=pj(id);(p[k]=p[k]||[]).unshift(o);if(k=='list')o.done=false;save('إضافة '+k+' - '+p.name)});
+A.subdel=(id,k,i)=>{if(!confirm('حذف؟'))return;const p=pj(id);p[k]=p[k].filter(x=>x.id!=i);save('حذف '+k)};
+A.tog=(id,i)=>{const x=pj(id).list.find(y=>y.id==i);x.done=!x.done;save('استلام بند: '+x.t)};
+A.zoom=s=>{$('#m').innerHTML=`<div class="box"><img src="${s}" style="width:100%;border-radius:8px"><div class="row"><button class="btn g" onclick="A.no()">إغلاق</button></div></div>`;$('#m').classList.add('on')};
+A.share=id=>{const p=pj(id);wa(p.phone,`السلام عليكم ${p.client||''}\nتقرير مشروع ${p.name}\nنسبة الإنجاز: ${n(p.progress)}%\nمسار للتشطيبات والديكور — حوّل أفكارك إلى واقع أجمل`)};
+
+/* ===== الدفعات والخامات ===== */
+A.collect=id=>{const x=D.payments.find(y=>y.id==id);if(!confirm('تأكيد تحصيل '+money(x.amount)+'؟'))return;x.paid=true;D.treasury.push({id:uid(),type:'income',projectId:x.projectId,amount:x.amount,desc:'تحصيل: '+x.desc,date:today(),ref:'p'+x.id});save('تحصيل دفعة '+x.desc)};
+A.claim=id=>{const x=D.payments.find(y=>y.id==id),p=pj(x.projectId)||{};wa(p.phone,`السلام عليكم ${p.client||''}\nنفيدكم بمطالبة الدفعة (${x.desc}) بمبلغ ${money(x.amount)} عن مشروع ${p.name}${x.due?'\nتاريخ الاستحقاق: '+x.due:''}\nمسار للتشطيبات والديكور`)};
+A.mst=(id,s)=>{D.materials.find(m=>m.id==id).status=s;save('خامة: '+MST[s])};
+
+/* ===== العمال ===== */
+A.att=id=>{const w=D.workers.find(x=>x.id==id),ex=D.wtx.find(x=>x.workerId==id&&x.kind=='att'&&x.date==today());
+ if(ex)D.wtx=D.wtx.filter(x=>x!=ex);else D.wtx.push({id:uid(),workerId:id,kind:'att',v:1,amt:n(w.rate),date:today()});save('حضور '+w.name)};
+A.wtx=id=>{const w=D.workers.find(x=>x.id==id);form('حركة — '+w.name,[{k:'kind',l:'النوع',t:'select',o:Object.entries(WK)},{k:'v',l:'العدد (أيام/أمتار) أو المبلغ',t:'number'},{k:'projectId',l:'المشروع',t:'select',o:po(1)},{k:'date',l:'التاريخ',t:'date'},{k:'note',l:'ملاحظة'}],{date:today(),kind:w.mode=='meter'?'meter':w.mode=='lump'?'lump':'att',v:1},o=>{
+ const amt=['att','meter'].includes(o.kind)?o.v*n(w.rate):o.v;const t={id:uid(),workerId:id,kind:o.kind,v:o.v,amt,date:o.date,note:o.note,projectId:o.projectId};D.wtx.push(t);
+ if(['advance','pay'].includes(o.kind))D.treasury.push({id:uid(),type:'expense',projectId:o.projectId,amount:amt,desc:WK[o.kind]+' - '+w.name,date:o.date,ref:'w'+t.id});save(WK[o.kind]+' '+w.name)})};
+const stmtTxt=w=>{const t=D.wtx.filter(x=>x.workerId==w.id).sort((a,b)=>(a.date||'')>(b.date||'')?1:-1);return `كشف حساب: ${w.name} (${w.trade||''})\nمسار للتشطيبات والديكور\n————————\n`+t.map(x=>`${x.date} | ${WK[x.kind]}${['att','meter'].includes(x.kind)?' ×'+x.v:''} | ${EARN.includes(x.kind)?'+':'-'}${n(x.amt)}${x.note?' | '+x.note:''}`).join('\n')+`\n————————\nإجمالي المستحق: ${money(wearn(w))}\nالمستقطع/المدفوع: ${money(wearn(w)-wbal(w))}\nالمتبقي: ${money(wbal(w))}`};
+A.stmt=id=>{const w=D.workers.find(x=>x.id==id);const t=D.wtx.filter(x=>x.workerId==id).sort((a,b)=>(a.date||'')>(b.date||'')?1:-1);
+ $('#m').innerHTML=`<div class="box"><h3>كشف حساب — ${esc(w.name)}</h3>${tbl(['التاريخ','النوع','القيمة',''],t.map(x=>[x.date,WK[x.kind]+(['att','meter'].includes(x.kind)?' ×'+x.v:''),`<span class="${EARN.includes(x.kind)?'ok':'bad'}">${money(x.amt)}</span>`,btn('🗑','A.wdel(\''+x.id+'\',\''+id+'\')','r')]))}<p style="margin-top:8px"><b>المتبقي: ${money(wbal(w))}</b></p><div class="row"><button class="btn w" onclick="A.wsend('${id}')">إرسال واتساب</button><button class="btn g" onclick="A.no()">إغلاق</button></div></div>`;$('#m').classList.add('on')};
+A.wdel=(tid,wid)=>{if(!confirm('حذف الحركة؟'))return;D.wtx=D.wtx.filter(x=>x.id!=tid);D.treasury=D.treasury.filter(x=>x.ref!='w'+tid);save('حذف حركة عامل');A.stmt(wid)};
+A.wsend=id=>{const w=D.workers.find(x=>x.id==id);wa(w.phone,stmtTxt(w))};
+
+/* ===== المقاولون والعملاء ===== */
+A.cpay=id=>{const c=D.contractors.find(x=>x.id==id);form('دفعة للمقاول '+c.name,[{k:'amount',l:'المبلغ',t:'number'},{k:'date',l:'التاريخ',t:'date'}],{date:today()},o=>{c.paid=n(c.paid)+o.amount;D.treasury.push({id:uid(),type:'expense',projectId:c.projectId,amount:o.amount,desc:'دفعة مقاول - '+c.name,date:o.date,ref:'c'+uid()});save('دفعة مقاول '+c.name)})};
+A.lead=id=>{const l=D.leads.find(x=>x.id==id);wa(l.phone,`السلام عليكم ${l.name}\nمعاك مكتب مسار للتشطيبات والديكور — حوّل أفكارك إلى واقع أجمل. يسعدنا نرتب معاينة مجانية لوحدتك.`)};
+
+/* ===== الدخول والصلاحيات ===== */
+A.login=()=>{if(!S.pins)return toast('استنى ثانية وجرب تاني');form('تبديل الصلاحية',[{k:'role',l:'العرض',t:'select',o:[['client','عميل'],['eng','مهندس موقع'],['admin','إدارة (كامل)']]},{k:'code',l:'كود الدخول (للإدارة والمهندس)',t:'password'}],{role:R},async o=>{
+ if(o.role=='client'||(await sha(o.code||''))==S.pins[o.role]){R=o.role;sessionStorage.setItem('role',R);V=NAV[R][0][0];cur=null;render();toast('تم')}else toast('الكود غير صحيح')})};
+A.pins=()=>form('أكواد الدخول (اتركه فارغاً للإبقاء)',[{k:'a',l:'كود الإدارة الجديد',t:'password'},{k:'e',l:'كود المهندس الجديد',t:'password'}],{},async o=>{if(o.a)S.pins.admin=await sha(o.a);if(o.e)S.pins.eng=await sha(o.e);ss();toast('تم التحديث على هذا الجهاز')});
+
+/* ===== المزامنة ===== */
+A.dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='masar-data.json';a.click()};
+A.imp=el=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{D=Object.assign(empty(),JSON.parse(r.result));srcInfo='ملف مستورد';save('استيراد JSON');toast('تم الاستيراد')}catch(e){toast('ملف غير صالح')}};r.readAsText(f)};
+A.rep=()=>{const k=kp(),t=`📊 تقرير مسار كنترول — ${today()}\nإجمالي التعاقدات: ${money(k.c)}\nالمحصّل: ${money(k.col)}\nالمصروفات: ${money(k.ex)}\nمستحقات العمال: ${money(k.wd)}\nمستحقات المقاولين: ${money(k.cd)}\nصافي الربح التقديري: ${money(k.pr)}\n\n`+D.projects.map(p=>`• ${p.name}: ${n(p.progress)}%`).join('\n');
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('تم النسخ ✔'),()=>wa('',t))};
+A.push=async()=>{
+ const g={owner:$('#go').value.trim(),repo:$('#gr').value.trim(),branch:$('#gb').value.trim()||'main',path:$('#gp').value.trim()||'data/masar-data.json'},tk=$('#gt').value.trim();
+ S.gh=g;ss();if(!tk||!g.owner||!g.repo)return toast('أكمل owner / repo / token');
+ const u=`https://api.github.com/repos/${g.owner}/${g.repo}/contents/${g.path}`,h={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'};
+ try{let sha;const r0=await fetch(u+'?ref='+encodeURIComponent(g.branch),{headers:h});if(r0.ok)sha=(await r0.json()).sha;
+  const b={message:'Masar Control update '+new Date().toISOString(),content:btoa(unescape(encodeURIComponent(JSON.stringify(D,null,1)))),branch:g.branch};if(sha)b.sha=sha;
+  const r=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify(b)});toast(r.ok?'تم الرفع ✔ (انتظر دقيقة لتحديث Pages)':'فشل الرفع: '+r.status)}catch(e){toast('خطأ في الاتصال')}
+ $('#gt').value='';
+};
+A.reset=()=>{if(!confirm('مسح كل بيانات هذا الجهاز؟ (لا يمس GitHub)'))return;localStorage.removeItem(KEY);D=empty();srcInfo='فارغ';render()};
+A.demo=()=>{const a='p1',b='p2';D=Object.assign(empty(),{updated:Date.now(),
+ projects:[{id:a,name:'شقة التجمع — فيلا 12',client:'أ. أحمد سمير',phone:'01000000001',unit:'التجمع الخامس',contract:450000,budget:330000,progress:55,start:'2026-10-01',notes:'تشطيب كامل',logs:[{id:'l1',date:'2026-12-10',text:'الانتهاء من المحارة والبدء في السباكة',img:''}],list:[{id:'c1',t:'استلام الكهرباء',done:true},{id:'c2',t:'استلام المحارة',done:false}],docs:[]},{id:b,name:'محل مدينة نصر',client:'م. هالة',phone:'01000000002',unit:'مدينة نصر',contract:220000,budget:160000,progress:20,start:'2026-11-20',notes:'',logs:[],list:[],docs:[]}],
+ boq:[{id:'b1',projectId:a,item:'بورسلين أرضيات',unit:'م2',qty:180,price:650},{id:'b2',projectId:a,item:'دهانات',unit:'م2',qty:600,price:95}],
+ changes:[{id:'ch1',projectId:a,desc:'إضافة سقف معلق في الريسبشن',amount:18000,date:'2026-12-05'}],
+ payments:[{id:'y1',projectId:a,desc:'الدفعة الأولى',amount:150000,due:'2026-10-01',paid:true},{id:'y2',projectId:a,desc:'الدفعة الثانية',amount:150000,due:'2026-12-01',paid:false},{id:'y3',projectId:b,desc:'مقدم',amount:80000,due:'2026-11-20',paid:true}],
+ treasury:[{id:'t1',type:'income',projectId:a,amount:150000,desc:'تحصيل الدفعة الأولى',date:'2026-10-01',ref:'py1'},{id:'t2',type:'income',projectId:b,amount:80000,desc:'مقدم',date:'2026-11-20',ref:'py3'},{id:'t3',type:'expense',projectId:a,amount:42000,est:40000,desc:'خامات سباكة',date:'2026-12-02'},{id:'t4',type:'custody',projectId:a,amount:10000,desc:'عهدة مهندس الموقع',date:'2026-12-08'},{id:'t5',type:'settle',projectId:a,amount:6500,desc:'نثريات',date:'2026-12-12'},{id:'t6',type:'partner',partner:'م. عمر نادي',amount:5000,desc:'مسحوبات',date:'2026-12-14'}],
+ workers:[{id:'w1',name:'عم صلاح',phone:'01000000003',trade:'نقاش',mode:'day',rate:400},{id:'w2',name:'محمود',phone:'01000000004',trade:'سيراميك',mode:'meter',rate:120}],
+ wtx:[{id:'x1',workerId:'w1',kind:'att',v:1,amt:400,date:'2026-12-15'},{id:'x2',workerId:'w1',kind:'att',v:1,amt:400,date:'2026-12-16'},{id:'x3',workerId:'w1',kind:'advance',v:300,amt:300,date:'2026-12-16'},{id:'x4',workerId:'w2',kind:'meter',v:40,amt:4800,date:'2026-12-17'}],
+ contractors:[{id:'k1',name:'م. كريم للكهرباء',phone:'01000000005',trade:'كهرباء',projectId:a,contract:60000,paid:25000}],
+ materials:[{id:'m1',projectId:a,item:'بورسلين ماركة X مقاس 60×120',qty:'180 م2',cost:117000,status:'pending'}],
+ leads:[{id:'e1',name:'أ. وائل',phone:'01000000006',source:'فيسبوك',status:'معاينة',notes:'شقة 150م'}],audit:[]});
+ srcInfo='بيانات تجريبية';save('تحميل بيانات تجريبية');toast('تم')};
+
+/* ===== التشغيل + PWA ===== */
+window.addEventListener('error',e=>{const d=document.getElementById('v');if(d&&!d.innerHTML)d.innerHTML='<div class="card bad">خطأ: '+esc(e.message)+'</div>'});
+(async()=>{
+ R=sessionStorage.getItem('role')||'client';render();
+ try{S=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){S={}}
+ if(!S.pins||!S.pins.admin){S.pins={admin:await sha('1234'),eng:await sha('2222')};ss()}
+ let L=null,J=null;
+ try{L=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ try{const r=await fetch('./data/masar-data.json',{cache:'no-store'});if(r.ok)J=await r.json()}catch(e){}
+ if(J&&(!L||n(J.updated)>=n(L.updated))){D=Object.assign(empty(),J);srcInfo='GitHub (data/masar-data.json)'}
+ else if(L){D=Object.assign(empty(),L);srcInfo='ذاكرة الجهاز (localStorage)'}
+ R=sessionStorage.getItem('role')||'client';
+ render();
+ try{const base=location.href.split('#')[0].split('?')[0];
+  $('#mf').href=URL.createObjectURL(new Blob([JSON.stringify({name:'Masar Control — مسار كنترول',short_name:'مسار',start_url:base,scope:base,display:'standalone',background_color:'#0b0b0d',theme_color:'#0b0b0d',dir:'rtl',lang:'ar',icons:[{src:new URL('logo.png',base).href,sizes:'512x512',type:'image/png'}]})],{type:'application/manifest+json'}));
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});}catch(e){}
+})();
+</script>
+</body>
+</html>
